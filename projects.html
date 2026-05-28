@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Projects | Aadrsh</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+  </script>
+</head>
+
+<body>
+
+  <!-- ① NAVBAR -->
+  <header class="navbar">
+    <h1 class="logo-text">A</h1>
+    <nav>
+      <a href="hom.html">Home</a>
+      <a href="resume.html">Resume</a>
+      <a href="projects.html" class="active">Projects</a>
+      <a href="contact.html">Contact</a>
+      <button onclick="toggleTheme()" id="themeBtn" title="Toggle Dark/Light mode">🌙</button>
+      <button class="sidebar-toggle" onclick="openSidebar()" title="Open Menu">
+        <span class="toggle-bar"></span>
+        <span class="toggle-bar"></span>
+        <span class="toggle-bar"></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ② OVERLAY -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+  <!-- ③ SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <span class="sidebar-title">Menu</span>
+      <button class="sidebar-close" onclick="closeSidebar()">✕</button>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar" id="sidebarAvatar">A</div>
+      <div class="user-info">
+        <div class="user-name" id="sidebarName">Aadrsh</div>
+        <div class="user-email" id="sidebarEmail">Loading...</div>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Navigation</div>
+      <a href="hom.html" class="sidebar-link">
+        <span class="link-icon">🏠</span>
+        <span class="link-text">Home<span class="link-desc">Back to homepage</span></span>
+        <span class="link-arrow">→</span>
+      </a>
+      <a href="projects.html" class="sidebar-link">
+        <span class="link-icon">🗂️</span>
+        <span class="link-text">Projects<span class="link-desc">View all my work</span></span>
+        <span class="link-arrow">→</span>
+      </a>
+      <a href="resume.html" class="sidebar-link">
+        <span class="link-icon">📄</span>
+        <span class="link-text">Resume<span class="link-desc">My experience & skills</span></span>
+        <span class="link-arrow">→</span>
+      </a>
+      <a href="contact.html" class="sidebar-link">
+        <span class="link-icon">✉️</span>
+        <span class="link-text">Contact<span class="link-desc">Get in touch</span></span>
+        <span class="link-arrow">→</span>
+      </a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">About</div>
+      <div class="about-card">
+        <p>I'm a Computer Science student passionate about programming, data structures, and modern web development. I enjoy building projects that solve real problems.</p>
+        <div class="about-tags">
+          <span class="about-tag">HTML</span>
+          <span class="about-tag">CSS</span>
+          <span class="about-tag">JS</span>
+          <span class="about-tag">Python</span>
+          <span class="about-tag">Java</span>
+          <span class="about-tag">C</span>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Support</div>
+      <a href="mailto:aadrshranjan0@gmail.com" class="sidebar-link">
+        <span class="link-icon">📧</span>
+        <span class="link-text">Email Support<span class="link-desc">aadrshranjan0@gmail.com</span></span>
+        <span class="link-arrow">→</span>
+      </a>
+      <a href="https://github.com/adarshcode07" target="_blank" class="sidebar-link">
+        <span class="link-icon">⌥</span>
+        <span class="link-text">GitHub<span class="link-desc">View source code</span></span>
+        <span class="link-arrow">→</span>
+      </a>
+      <a href="https://www.instagram.com/adarsh._liftss" target="_blank" class="sidebar-link">
+        <span class="link-icon">📸</span>
+        <span class="link-text">Instagram<span class="link-desc">@adarsh._liftss</span></span>
+        <span class="link-arrow">→</span>
+      </a>
+    </div>
+    <div class="sidebar-footer">
+      <button class="logout-btn" onclick="logout()">
+        <span>SIGN OUT</span>
+        <span>→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ④ PAGE CONTENT -->
+  <section class="projects">
+    <h2>My Projects</h2>
+    <div class="project-grid">
+      <a href="projects/project1/index.html" class="card">
+        <h3>Snake Water and Gun Game</h3>
+        <div class="tech"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        <p>Frontend mini game based on the classic Snake Water Gun logic.</p>
+        <div class="project-btn">Open Project →</div>
+      </a>
+      <a href="projects/project2/index.html" class="card">
+        <h3>Fitness Website</h3>
+        <div class="tech"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        <p>A responsive fitness website with workout plans and nutrition tips.</p>
+        <div class="project-btn">Open Project →</div>
+      </a>
+      <a href="hom.html" class="card">
+        <h3>Portfolio Website</h3>
+        <div class="tech"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        <p>Responsive personal portfolio website.</p>
+        <div class="project-btn">View Website →</div>
+      </a>
+    </div>
+  </section>
+
+  <section class="project-extra">
+    <h2>Technologies I Use</h2>
+    <div class="tech-stack">
+      <div class="tech-item">HTML</div>
+      <div class="tech-item">CSS</div>
+      <div class="tech-item">JavaScript</div>
+      <div class="tech-item">Java</div>
+      <div class="tech-item">C Programming</div>
+      <div class="tech-item">Data Structures</div>
+    </div>
+  </section>
+
+  <section class="project-gallery">
+    <h2>Project Screenshots</h2>
+    <div class="gallery-grid">
+         <img src="Screenshot 2026-03-10 at 8.09.32 PM.png">
+        <img src="Screenshot 2026-03-10 at 8.11.47 PM.png">
+        <img src="Screenshot 2026-03-10 at 8.13.23 PM.png">
+        <img src="Screenshot 2026-03-10 at 8.14.26 PM.png">
+    </div>
+  </section>
+
+  <section class="project-cta">
+    <h2>Interested in My Work?</h2>
+    <p>You can explore more projects or contact me for collaboration.</p>
+    <a href="contact.html" class="btn">Contact Me</a>
+  </section>
+
+  <!-- ⑤ SCRIPTS AT BOTTOM -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="js/script.js"></script>
+
+  <script>
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      const btn = document.getElementById('themeBtn');
+      if (btn) btn.textContent = next === 'dark' ? '☀️' : '🌙';
+    }
+
+    function openSidebar() {
+      document.getElementById('sidebar').classList.add('open');
+      document.getElementById('sidebarOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSidebar() {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('sidebarOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeSidebar();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const btn = document.getElementById('themeBtn');
+      if (btn) btn.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+    });
+  </script>
+
+  <script type="module">
+    import { initializeApp }  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut }
+                              from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey:            "AIzaSyDdTX8XvYNqYa7Sv2qT7ebZ6NhY3vsQPLU",
+      authDomain:        "portfolio-92cb2.firebaseapp.com",
+      projectId:         "portfolio-92cb2",
+      storageBucket:     "portfolio-92cb2.firebasestorage.app",
+      messagingSenderId: "306574761962",
+      appId:             "1:306574761962:web:692d735b0c2be0e39adc93",
+      measurementId:     "G-RN67F5XY2X"
+    };
+
+    const app  = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    onAuthStateChanged(auth, (user) => {
+      if (!user) {
+        window.location.href = 'index.html';
+      } else {
+        const name  = user.displayName || 'Aadrsh';
+        const email = user.email || '';
+        document.getElementById('sidebarName').textContent   = name;
+        document.getElementById('sidebarEmail').textContent  = email;
+        document.getElementById('sidebarAvatar').textContent = name.charAt(0).toUpperCase();
+      }
+    });
+
+    window.logout = async function () {
+      await signOut(auth);
+      window.location.href = 'index.html';
+    };
+  </script>
+
+</body>
+</html>

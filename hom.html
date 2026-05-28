@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>About | Aadrsh</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* ── SIDEBAR OVERLAY ── */
+    </style>
+    <script>
+        // Must be in head — applies theme before page loads
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+</head>
+
+<body>
+
+    <!-- LOADING SCREEN -->
+    <div id="loader">
+        <div class="loader-inner">
+            <div class="loader-logo">A</div>
+            <div class="loader-bar-wrap">
+                <div class="loader-bar" id="loaderBar"></div>
+            </div>
+            <div class="loader-text" id="loaderText">Loading...</div>
+        </div>
+    </div>
+
+    <!-- ① NAVBAR -->
+    <header class="navbar">
+        <h1 class="logo-text">A</h1>
+        <nav>
+            <a href="hom.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="resume.html">Resume</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <button onclick="toggleTheme()" id="themeBtn" title="Toggle Dark/Light mode">🌙</button>
+            <!-- ✅ SIDEBAR TOGGLE BUTTON -->
+            <button class="sidebar-toggle" onclick="openSidebar()" title="Open Menu">
+                <span class="toggle-bar"></span>
+                <span class="toggle-bar"></span>
+                <span class="toggle-bar"></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- ② OVERLAY -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+    <!-- ③ SIDEBAR -->
+    <div class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+            <span class="sidebar-title">Menu</span>
+            <button class="sidebar-close" onclick="closeSidebar()">✕</button>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="user-avatar" id="sidebarAvatar">A</div>
+            <div class="user-info">
+                <div class="user-name" id="sidebarName">Aadrsh</div>
+                <div class="user-email" id="sidebarEmail">Loading...</div>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-section-label">Navigation</div>
+            <a href="hom.html" class="sidebar-link">
+                <span class="link-icon">🏠</span>
+                <span class="link-text">Home<span class="link-desc">Back to homepage</span></span>
+                <span class="link-arrow">→</span>
+            </a>
+            <a href="projects.html" class="sidebar-link">
+                <span class="link-icon">🗂️</span>
+                <span class="link-text">Projects<span class="link-desc">View all my work</span></span>
+                <span class="link-arrow">→</span>
+            </a>
+            <a href="resume.html" class="sidebar-link">
+                <span class="link-icon">📄</span>
+                <span class="link-text">Resume<span class="link-desc">My experience & skills</span></span>
+                <span class="link-arrow">→</span>
+            </a>
+            <a href="contact.html" class="sidebar-link">
+                <span class="link-icon">✉️</span>
+                <span class="link-text">Contact<span class="link-desc">Get in touch</span></span>
+                <span class="link-arrow">→</span>
+            </a>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-section-label">About</div>
+            <div class="about-card">
+                <p>I'm a Computer Science student passionate about programming, data structures, and modern web
+                    development. I enjoy building projects that solve real problems.</p>
+                <div class="about-tags">
+                    <span class="about-tag">HTML</span>
+                    <span class="about-tag">CSS</span>
+                    <span class="about-tag">JS</span>
+                    <span class="about-tag">Python</span>
+                    <span class="about-tag">Java</span>
+                    <span class="about-tag">C</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-section-label">Support</div>
+            <a href="mailto:aadrshranjan0@gmail.com" class="sidebar-link">
+                <span class="link-icon">📧</span>
+                <span class="link-text">Email Support<span class="link-desc">aadrshranjan0@gmail.com</span></span>
+                <span class="link-arrow">→</span>
+            </a>
+            <a href="https://github.com/adarshcode07" target="_blank" class="sidebar-link">
+                <span class="link-icon">⌥</span>
+                <span class="link-text">GitHub<span class="link-desc">View source code</span></span>
+                <span class="link-arrow">→</span>
+            </a>
+            <a href="https://www.instagram.com/adarsh._liftss" target="_blank" class="sidebar-link">
+                <span class="link-icon">📸</span>
+                <span class="link-text">Instagram<span class="link-desc">@adarsh._liftss</span></span>
+                <span class="link-arrow">→</span>
+            </a>
+        </div>
+
+        <div class="sidebar-footer">
+            <button class="logout-btn" onclick="logout()">
+                <span>SIGN OUT</span>
+                <span>→</span>
+            </button>
+        </div>
+
+    </div>
+
+    <!-- ④ PAGE CONTENT -->
+    <section class="hero-image">
+        <section class="info-bar">
+            <div class="info">
+                <h3>Projects</h3>
+                <p>10+</p>
+            </div>
+            <div class="info">
+                <h3>Technological Skills</h3>
+                <p>HTML CSS JS Python</p>
+            </div>
+            <div class="info">
+                <h3>Experience</h3>
+                <p>Student Developer</p>
+            </div>
+        </section>
+        <img src="WhatsApp Image 2026-03-10 at 20.06.26.jpeg" alt="profile">
+    </section>
+
+    <div class="social-buttons">
+        <a href="https://github.com/adarshcode07" target="_blank">GitHub</a>
+        <a href="#">LinkedIn</a>
+        <a href="https://www.instagram.com/adarsh._liftss" target="_blank">Instagram</a>
+    </div>
+
+    <button onclick="window.location.href='projects.html'" class="btn">See My Work</button>
+
+    <section class="projects">
+        <h2>About Me</h2>
+        <p style="max-width:700px;margin:auto;margin-top:20px">
+            I am a Computer Science student passionate about programming,
+            data structures, and modern web development. I enjoy building
+            projects that solve real problems and improve my coding skills.
+        </p>
+        <br>
+        <h3>Skills</h3>
+        <div class="project-grid">
+            <div class="card">C Programming</div>
+            <div class="card">Python</div>
+            <div class="card">Data Structures</div>
+            <div class="card">HTML</div>
+            <div class="card">CSS</div>
+            <div class="card">JavaScript</div>
+        </div>
+
+        <section class="gallery">
+            <h2>Gallery</h2>
+            <div class="gallery-grid">
+                <img src="Screenshot 2026-03-10 at 8.09.32 PM.png">
+                <img src="Screenshot 2026-03-10 at 8.11.47 PM.png">
+                <img src="Screenshot 2026-03-10 at 8.13.23 PM.png">
+                <img src="Screenshot 2026-03-10 at 8.14.26 PM.png">
+            </div>
+        </section>
+    </section>
+
+    <!-- ⑤ SCRIPTS AT BOTTOM -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="js/script.js"></script>
+
+    <!-- ✅ ALL FUNCTIONS HERE -->
+    <script>
+        // Theme
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            const btn = document.getElementById('themeBtn');
+            if (btn) btn.textContent = next === 'dark' ? '☀️' : '🌙';
+        }
+
+        // Set correct icon on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const btn = document.getElementById('themeBtn');
+            if (btn) btn.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+        });
+
+        // ✅ Sidebar functions
+        function openSidebar() {
+            document.getElementById('sidebar').classList.add('open');
+            document.getElementById('sidebarOverlay').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSidebar() {
+            document.getElementById('sidebar').classList.remove('open');
+            document.getElementById('sidebarOverlay').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        // Close on ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeSidebar();
+        });
+    </script>
+
+    <!-- ✅ FIREBASE -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut }
+            from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDdTX8XvYNqYa7Sv2qT7ebZ6NhY3vsQPLU",
+            authDomain: "portfolio-92cb2.firebaseapp.com",
+            projectId: "portfolio-92cb2",
+            storageBucket: "portfolio-92cb2.firebasestorage.app",
+            messagingSenderId: "306574761962",
+            appId: "1:306574761962:web:692d735b0c2be0e39adc93",
+            measurementId: "G-RN67F5XY2X"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        onAuthStateChanged(auth, (user) => {
+            if (!user) {
+                window.location.href = 'index.html';
+            } else {
+                const name = user.displayName || 'Aadrsh';
+                const email = user.email || '';
+                document.getElementById('sidebarName').textContent = name;
+                document.getElementById('sidebarEmail').textContent = email;
+                document.getElementById('sidebarAvatar').textContent = name.charAt(0).toUpperCase();
+            }
+        });
+
+        window.logout = async function () {
+            await signOut(auth);
+            window.location.href = 'index.html';
+        };
+
+        // ── LOADING SCREEN ──
+        (function () {
+            const loader = document.getElementById('loader');
+            const bar = document.getElementById('loaderBar');
+            const text = document.getElementById('loaderText');
+
+            const messages = [
+                'Loading...',
+                'Setting up...',
+                'Almost there...',
+                'Welcome!'
+            ];
+
+            let progress = 0;
+            let msgIndex = 0;
+
+            const interval = setInterval(() => {
+                // Random speed — feels natural
+                progress += Math.random() * 15 + 5;
+                if (progress > 100) progress = 100;
+
+                bar.style.width = progress + '%';
+
+                // Update message at milestones
+                if (progress > 30 && msgIndex === 0) { msgIndex = 1; text.textContent = messages[1]; }
+                if (progress > 65 && msgIndex === 1) { msgIndex = 2; text.textContent = messages[2]; }
+                if (progress >= 100 && msgIndex === 2) {
+                    msgIndex = 3;
+                    text.textContent = messages[3];
+                    clearInterval(interval);
+
+                    // Hide loader after short delay
+                    setTimeout(() => {
+                        loader.classList.add('hidden');
+                        // Remove from DOM after animation
+                        setTimeout(() => loader.remove(), 500);
+                    }, 300);
+                }
+            }, 80);
+        })();
+    </script>
+
+</body>
+
+</html>

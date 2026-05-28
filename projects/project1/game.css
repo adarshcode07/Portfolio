@@ -1,0 +1,201 @@
+/* snake-water-gun.css
+   Modern, responsive styling with accessible states and subtle animations.
+*/
+
+/* ---------- Theme variables ---------- */
+:root{
+  --bg1: #0f172a;         /* dark navy */
+  --bg2: #0b1220;         /* deeper */
+  --card: rgba(255,255,255,0.05);
+  --glass: rgba(255,255,255,0.04);
+  --accent-snake: #22c55e; /* green */
+  --accent-water: #3b82f6; /* blue */
+  --accent-gun:   #f97316; /* orange */
+  --text: #e6eef8;
+  --muted: #9fb3cf;
+  --glass-border: rgba(255,255,255,0.06);
+  --shadow: 0 6px 18px rgba(2,6,23,0.6);
+  --radius: 14px;
+  --btn-radius: 12px;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* ---------- Page layout ---------- */
+* { box-sizing: border-box; }
+html,body { height:100%; margin:0; background: radial-gradient(1000px 600px at 10% 10%, #071126 0%, transparent 10%), linear-gradient(180deg,var(--bg1),var(--bg2)); color:var(--text); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+
+.container {
+  min-height:100dvh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px 20px;
+}
+
+/* ---------- Game card ---------- */
+.game-card {
+  width:100%;
+  max-width:760px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: var(--radius);
+  padding:28px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(8px) saturate(120%);
+}
+
+/* Header */
+.game-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:18px;
+}
+.title {
+  display:flex;
+  align-items:baseline;
+  gap:12px;
+}
+.title h1 {
+  margin:0;
+  font-size:20px;
+  letter-spacing:0.2px;
+}
+.subtitle { color:var(--muted); font-size:13px; margin-top:2px; }
+
+/* Scoreboard */
+.scoreboard {
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+.score {
+  background:var(--glass);
+  padding:10px 14px;
+  border-radius:12px;
+  text-align:center;
+  min-width:86px;
+}
+.score .label { display:block; font-size:12px; color:var(--muted); }
+.score .value { font-size:18px; font-weight:700; color:var(--text); }
+
+/* ---------- Choices area ---------- */
+.choices {
+  display:flex;
+  gap:14px;
+  justify-content:center;
+  margin:20px 0;
+  flex-wrap:wrap;
+}
+
+/* Base button */
+.choice-btn {
+  -webkit-tap-highlight-color: transparent;
+  cursor:pointer;
+  user-select:none;
+  border: none;
+  outline: none;
+  padding:16px 22px;
+  min-width:130px;
+  border-radius: var(--btn-radius);
+  font-weight:700;
+  font-size:16px;
+  color:#072135;
+  background:linear-gradient(180deg,#ffffff,#f1f7ff);
+  box-shadow: 0 8px 20px rgba(2,6,23,0.25);
+  transition: transform .14s cubic-bezier(.2,.9,.2,1), box-shadow .14s, filter .14s;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+}
+
+/* Icons as circles */
+.choice-btn .icon {
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  display:inline-grid;
+  place-items:center;
+  font-weight:800;
+  font-size:16px;
+  color:var(--text);
+  filter: drop-shadow(0 3px 6px rgba(2,6,23,0.35));
+}
+
+/* Variant styles */
+.btn-snake { background: linear-gradient(180deg, #eaffef, #dfffe6); color: #093214; }
+.btn-snake .icon { background: linear-gradient(180deg, rgba(34,197,94,0.95), rgba(16,185,129,0.95)); box-shadow: 0 6px 18px rgba(34,197,94,0.12); }
+
+.btn-water { background: linear-gradient(180deg, #eef8ff, #e6f2ff); color: #05254a; }
+.btn-water .icon { background: linear-gradient(180deg, rgba(59,130,246,0.95), rgba(37,99,235,0.95)); box-shadow: 0 6px 18px rgba(59,130,246,0.12); }
+
+.btn-gun { background: linear-gradient(180deg, #fff6ee, #fff1e6); color: #4a2a06; }
+.btn-gun .icon { background: linear-gradient(180deg, rgba(249,115,22,0.95), rgba(234,88,12,0.95)); box-shadow: 0 6px 18px rgba(249,115,22,0.12); }
+
+/* Hover & active */
+.choice-btn:hover { transform: translateY(-6px); box-shadow: 0 18px 36px rgba(2,6,23,0.45); }
+.choice-btn:active { transform: translateY(-2px) scale(.995); }
+.choice-btn:focus { box-shadow: 0 0 0 4px rgba(99,102,241,0.14); }
+
+/* Selected state (toggle class --selected by JS) */
+.choice-btn.selected { transform: translateY(-8px) scale(1.02); box-shadow: 0 24px 48px rgba(2,6,23,0.55); }
+
+/* ---------- Result & controls ---------- */
+.result {
+  margin-top:10px;
+  padding:16px;
+  border-radius:12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border:1px solid rgba(255,255,255,0.03);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.result .text { font-size:16px; font-weight:700; color:var(--text); }
+.result .sub { font-size:13px; color:var(--muted); }
+
+/* small controls */
+.controls {
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+.small-btn {
+  padding:8px 12px;
+  border-radius:10px;
+  background:var(--glass);
+  border:1px solid rgba(255,255,255,0.03);
+  color:var(--muted);
+  font-weight:600;
+  cursor:pointer;
+}
+.small-btn:hover { transform: translateY(-4px); }
+
+/* ---------- Footer hint ---------- */
+.hint { margin-top:14px; font-size:13px; color:var(--muted); text-align:center; }
+
+/* ---------- Responsiveness ---------- */
+@media (max-width:520px){
+  .choice-btn { min-width:100%; padding:14px; font-size:15px; }
+  .choices { gap:10px; }
+  .game-header { flex-direction:column; align-items:flex-start; gap:8px; }
+}
+
+/* ---------- Micro interaction: pulse when win ---------- */
+/* Add .win or .lose to .game-card from JS to show quick feedback */
+.game-card.win { animation: winPulse .9s ease forwards; }
+@keyframes winPulse {
+  0% { box-shadow: 0 6px 20px rgba(34,197,94,0.08); transform: translateY(0); }
+  50% { box-shadow: 0 28px 64px rgba(34,197,94,0.18); transform: translateY(-6px); }
+  100% { box-shadow: var(--shadow); transform: translateY(0); }
+}
+.game-card.lose { animation: losePulse .9s ease forwards; }
+@keyframes losePulse {
+  0% { box-shadow: 0 6px 20px rgba(249,115,22,0.06); transform: translateY(0); }
+  50% { box-shadow: 0 28px 64px rgba(249,115,22,0.14); transform: translateY(-6px); }
+  100% { box-shadow: var(--shadow); transform: translateY(0); }
+}

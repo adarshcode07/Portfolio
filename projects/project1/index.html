@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gamet</title>
+    <link rel="stylesheet" href="game.css">
+</head>
+Welcome to Snake water and gun game!!! 
+<body>
+    <div class="container">
+  <div class="game-card" id="gameCard">
+    <div class="game-header">
+      <div class="title">
+        <h1>Snake • Water • Gun</h1>
+        <div class="subtitle">Pick to play — first to 5 wins</div>
+      </div>
+
+      <div class="scoreboard">
+        <div class="score">
+          <span class="label">You</span>
+          <span class="value" id="playerScore">0</span>
+        </div>
+        <div class="score">
+          <span class="label">Computer</span>
+          <span class="value" id="compScore">0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="choices">
+      <button class="choice-btn btn-snake" id="snakeBtn">
+        <span class="icon">S</span> Snake
+      </button>
+
+      <button class="choice-btn btn-water" id="waterBtn">
+        <span class="icon">W</span> Water
+      </button>
+
+      <button class="choice-btn btn-gun" id="gunBtn">
+        <span class="icon">G</span> Gun
+      </button>
+    </div>
+
+    <div class="result" id="resultArea">
+      <div>
+        <div class="text" id="resultText">Make your move</div>
+        <div class="sub" id="subText">Snake beats Water, Water beats Gun, Gun beats Snake</div>
+      </div>
+
+      <div class="controls">
+        <button class="small-btn" id="resetBtn">Reset</button>
+      </div>
+    </div>
+
+    <div class="hint">Tip: Click or press the buttons. Add keyboard shortcuts with JS for extra fun.haha im joking</div>
+  </div>
+</div>
+
+
+    
+</body>
+<script src="game.js"></script>
+</html>

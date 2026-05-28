@@ -1,0 +1,224 @@
+  /* ===== PASTE YOUR fitness.css CONTENTS HERE OR KEEP AS LINK ===== */
+        /* Inlined base styles matching your existing CSS design */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+        body, html {
+            min-height: 100vh;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top, #141e30, #0b0c10);
+            color: #f5f5f5;
+            display: flex;
+            flex-direction: column;
+        }
+ 
+        /* NAVBAR */
+        .navbar {
+            background-color: #020617;
+            padding: 14px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo { font-size: 22px; font-weight: 700; color: #22C55E; letter-spacing: 1.5px; }
+        .nav-links { list-style: none; display: flex; gap: 24px; }
+        .nav-links li a {
+            text-decoration: none; color: #E2E8F0; font-size: 15px;
+            transition: color 0.3s ease;
+        }
+        .nav-links li a:hover { color: #22C55E; }
+        .menu-btn { display: none; flex-direction: column; cursor: pointer; gap: 5px; }
+        .menu-btn span { height: 3px; width: 24px; background: #f9fafb; transition: 0.3s; border-radius: 999px; }
+        .menu-btn.active span:nth-child(1) { transform: rotate(45deg) translate(4px, 4px); }
+        .menu-btn.active span:nth-child(2) { opacity: 0; }
+        .menu-btn.active span:nth-child(3) { transform: rotate(-45deg) translate(4px, -4px); }
+ 
+        /* CONTAINER */
+        .container {
+            flex: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+        }
+ 
+        h1 { color: #ffffff; font-size: 38px; text-align: center; }
+        h2 { color: #e5e5e5; font-size: 22px; text-align: center; margin-bottom: 8px; }
+        h3 { color: #cbd5f5; font-size: 18px; }
+        p { color: #94a3b8; font-size: 15px; }
+        h5 { color: #a1a1aa; font-size: 13px; text-align: center; padding: 16px; }
+ 
+        /* CARDS */
+        .card {
+            background: rgba(15, 15, 20, 0.95);
+            border-radius: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 24px 28px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+ 
+        /* SCOREBOARD ROW */
+        .scoreboard-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            width: 100%;
+        }
+        .stat-box {
+            background: rgba(15, 15, 20, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1rem;
+            padding: 20px 32px;
+            text-align: center;
+            flex: 1;
+            min-width: 140px;
+        }
+        .stat-box .label { display: block; font-size: 13px; color: #64748b; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 1px; }
+        .stat-box .value { display: block; font-size: 36px; font-weight: 700; color: #22C55E; }
+ 
+        /* ACTION ROW */
+        .action-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            align-items: center;
+        }
+ 
+        /* BUTTONS */
+        button, .btn {
+            padding: 10px 22px;
+            font-size: 15px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+        }
+        .btn-green {
+            background: linear-gradient(135deg, #22C55E, #34D399);
+            color: #020617;
+        }
+        .btn-green:hover {
+            background: linear-gradient(135deg, #16A34A, #22C55E);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(34, 197, 94, 0.3);
+        }
+        .btn-red {
+            background-color: #ef4444;
+            color: #f9fafb;
+        }
+        .btn-red:hover { background-color: #dc2626; transform: translateY(-2px); }
+ 
+        /* WEEKDAY BUTTONS */
+        .weekdays-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        .weekday-btn {
+            padding: 9px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.05);
+            color: #cbd5e1;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .weekday-btn:hover { border-color: #22C55E; color: #22C55E; }
+        .weekday-btn.active {
+            background: linear-gradient(135deg, #22C55E, #34D399);
+            color: #020617;
+            border-color: transparent;
+            font-weight: 700;
+        }
+ 
+        /* DAY DETAIL PANEL */
+        .day-panel {
+            background: rgba(15, 15, 20, 0.95);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 1rem;
+            padding: 24px;
+            width: 100%;
+            min-height: 120px;
+        }
+        .day-panel h3 { margin-bottom: 12px; color: #22C55E; }
+        .day-panel .day-info { color: #64748b; font-size: 14px; margin-bottom: 16px; }
+ 
+        /* Workout log list */
+        .workout-log { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+        .workout-log li {
+            background: rgba(34, 197, 94, 0.08);
+            border: 1px solid rgba(34, 197, 94, 0.15);
+            border-radius: 8px;
+            padding: 10px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            color: #e2e8f0;
+        }
+        .workout-log li button {
+            padding: 4px 10px;
+            font-size: 12px;
+            border-radius: 999px;
+            background: rgba(239,68,68,0.15);
+            color: #f87171;
+            border: 1px solid rgba(239,68,68,0.25);
+        }
+        .workout-log li button:hover { background: rgba(239,68,68,0.3); }
+ 
+        /* Add workout input row */
+        .add-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .add-row input {
+            flex: 1;
+            min-width: 180px;
+            padding: 10px 16px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 999px;
+            color: #f5f5f5;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .add-row input:focus { border-color: #22C55E; }
+        .add-row input::placeholder { color: #475569; }
+ 
+        /* FOOTER */
+        footer { text-align: center; padding: 16px; color: #475569; font-size: 13px; }
+ 
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .navbar { padding: 12px 20px; }
+            .nav-links {
+                position: absolute; top: 58px; right: -260px;
+                background: #020617; width: 200px; flex-direction: column;
+                gap: 16px; padding: 18px; border-radius: 12px;
+                transition: right 0.35s ease; box-shadow: 0 16px 40px rgba(0,0,0,0.8);
+            }
+            .nav-links.active { right: 20px; }
+            .menu-btn { display: flex; }
+            h1 { font-size: 28px; }
+        }
+    

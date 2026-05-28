@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeastFitness</title>
+    <link rel="stylesheet" href="fitness.css">
+</head>
+        <h1>Welcome to BeastFitness!🦾</h1>
+<body>
+
+ 
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">🦾 BEASTFIT</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="#">Programs</a></li>
+            <li><a href="#">Trainers</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+        <div class="menu-btn" id="menuBtn">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+ 
+    <!-- MAIN CONTENT -->
+    <div class="container">
+ 
+        <!-- Hero -->
+        <h1>Welcome to BeastFitness! 🦾</h1>
+        <p style="color:#64748b; font-size:15px;">Track your workouts, crush your goals, stay consistent.</p>
+ 
+        <!-- Stats Row -->
+        <div class="scoreboard-row">
+            <div class="stat-box">
+                <span class="label">Total Workouts</span>
+                <span class="value" id="totalCount">0</span>
+            </div>
+            <div class="stat-box">
+                <span class="label">Days Logged</span>
+                <span class="value" id="daysLogged">0</span>
+            </div>
+            <div class="stat-box">
+                <span class="label">This Week</span>
+                <span class="value" id="weekCount">0</span>
+            </div>
+        </div>
+ 
+        <!-- Action Buttons -->
+        <div class="action-row">
+            <button class="btn btn-green" id="logWorkoutBtn">🏋️‍♂️ Log Workout</button>
+            <button class="btn btn-red" id="resetBtn">Reset All</button>
+        </div>
+ 
+        <!-- Day Selector -->
+        <div class="card">
+            <h2>Which Day?</h2>
+            <div class="weekdays-container">
+                <button class="weekday-btn" data-day="Monday">Mon</button>
+                <button class="weekday-btn" data-day="Tuesday">Tue</button>
+                <button class="weekday-btn" data-day="Wednesday">Wed</button>
+                <button class="weekday-btn" data-day="Thursday">Thu</button>
+                <button class="weekday-btn" data-day="Friday">Fri</button>
+                <button class="weekday-btn" data-day="Saturday">Sat</button>
+                <button class="weekday-btn" data-day="Sunday">Sun</button>
+            </div>
+        </div>
+ 
+        <!-- Workout Details Panel -->
+        <div class="day-panel" id="dayPanel">
+            <h3 id="selectedDayTitle">Select a day to log your workouts</h3>
+            <p class="day-info" id="dayInfo">Click a day above to get started.</p>
+            <ul class="workout-log" id="workoutLog"></ul>
+            <div class="add-row" id="addRow" style="display:none;">
+                <input type="text" id="workoutInput" placeholder="e.g. Bench Press 3x10, 5km run..." />
+                <button class="btn btn-green" id="addExerciseBtn">Add</button>
+            </div>
+        </div>
+ 
+    </div>
+ 
+    <footer>Beast Fitness Co. Ltd. &copy; 2025</footer>
+<script src="fitness.js"></script>
+</html>

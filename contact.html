@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact | Adarsh</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet"/>
+  <script>
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+  </script>
+  <link rel="stylesheet" href="css/contact.css"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <a href="hom.html" class="topbar-logo">ADARSH</a>
+    <ul class="topbar-nav">
+      <li><a href="hom.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+      <li><button onclick="toggleTheme()" id="themeBtn">🌙</button></li>
+      <li>
+        <button class="sidebar-toggle" onclick="openSidebar()">
+          <span class="toggle-bar"></span>
+          <span class="toggle-bar"></span>
+          <span class="toggle-bar"></span>
+        </button>
+      </li>
+    </ul>
+    <div class="topbar-avail"><span class="dot"></span>Available for work</div>
+  </header>
+
+  <!-- SIDEBAR OVERLAY -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <span class="sidebar-title">Menu</span>
+      <button class="sidebar-close" onclick="closeSidebar()">✕</button>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar" id="sidebarAvatar">A</div>
+      <div class="user-info">
+        <div class="user-name" id="sidebarName">Adarsh</div>
+        <div class="user-email" id="sidebarEmail">Loading...</div>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Navigation</div>
+      <a href="hom.html" class="sidebar-link"><span class="link-icon">🏠</span><span class="link-text">Home<span class="link-desc">Back to homepage</span></span><span class="link-arrow">→</span></a>
+      <a href="projects.html" class="sidebar-link"><span class="link-icon">🗂️</span><span class="link-text">Projects<span class="link-desc">View all my work</span></span><span class="link-arrow">→</span></a>
+      <a href="resume.html" class="sidebar-link"><span class="link-icon">📄</span><span class="link-text">Resume<span class="link-desc">My experience & skills</span></span><span class="link-arrow">→</span></a>
+      <a href="contact.html" class="sidebar-link"><span class="link-icon">✉️</span><span class="link-text">Contact<span class="link-desc">Get in touch</span></span><span class="link-arrow">→</span></a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Support</div>
+      <a href="mailto:aadrshranjan0@gmail.com" class="sidebar-link"><span class="link-icon">📧</span><span class="link-text">Email<span class="link-desc">aadrshranjan0@gmail.com</span></span><span class="link-arrow">→</span></a>
+      <a href="https://github.com/adarshcode07" target="_blank" class="sidebar-link"><span class="link-icon">⌥</span><span class="link-text">GitHub<span class="link-desc">github.com/adarshcode07</span></span><span class="link-arrow">→</span></a>
+    </div>
+    <div class="sidebar-footer">
+      <button class="logout-btn" onclick="logout()"><span>SIGN OUT</span><span>→</span></button>
+    </div>
+  </div>
+
+  <!-- HERO BAND -->
+  <div class="hero-band">
+    <h1 class="hero-heading fade-in">Get In<span>Touch.</span></h1>
+    <div class="hero-meta fade-in">
+      <p>Have a project in mind or just want to say hello? Fill in the form — I'll get back to you within 24 hours.</p>
+      <span class="response-badge">⏱ Avg. response &lt; 24 hrs</span>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <aside class="left-col">
+      <div class="info-block fade-in">
+        <h3>Direct Contact</h3>
+        <a href="mailto:aadrshranjan0@gmail.com" class="contact-item">
+          <span class="ci-label">Email</span>
+          <span class="ci-value">aadrshranjan0@gmail.com</span>
+        </a>
+        <a href="tel:+918210736464" class="contact-item">
+          <span class="ci-label">Phone / SMS</span>
+          <span class="ci-value">+91 8210736464</span>
+        </a>
+        <div class="contact-item">
+          <span class="ci-label">Based In</span>
+          <span class="ci-value">Bengaluru, India</span>
+        </div>
+      </div>
+
+      <div class="info-block fade-in">
+        <h3>I'm Looking For</h3>
+        <div class="subject-grid">
+          <button class="s-chip" onclick="selectSubject(this)"><span class="s-icon">💼</span>Freelance</button>
+          <button class="s-chip" onclick="selectSubject(this)"><span class="s-icon">🤝</span>Collab</button>
+          <button class="s-chip" onclick="selectSubject(this)"><span class="s-icon">🚀</span>Full-time</button>
+          <button class="s-chip" onclick="selectSubject(this)"><span class="s-icon">💬</span>Just Chat</button>
+        </div>
+      </div>
+
+      <div class="info-block fade-in">
+        <h3>Find Me Online</h3>
+        <a href="https://github.com/adarshcode07" target="_blank" class="soc-btn">⌥ GitHub</a>
+        <a href="https://www.instagram.com/adarsh._liftss" target="_blank" class="soc-btn" style="margin-top:8px;">📸 Instagram</a>
+      </div>
+    </aside>
+
+    <section class="right-col">
+      <div class="form-eyebrow">Send a Message</div>
+      <form id="contactForm" novalidate>
+        <div class="form-grid">
+
+          <div class="field fade-in">
+            <label>Full Name <span class="req">*</span></label>
+            <input type="text" id="name" placeholder="Jane Smith" required/>
+          </div>
+
+          <div class="field fade-in">
+            <label>Email Address <span class="req">*</span></label>
+            <input type="email" id="email" placeholder="jane@example.com" required/>
+          </div>
+
+          <div class="field fade-in">
+            <label>Subject</label>
+            <input type="text" id="subject" placeholder="e.g. Project Inquiry"/>
+          </div>
+
+          <div class="field fade-in">
+            <label>Project Timeline</label>
+            <input type="text" id="timeline" placeholder="e.g. ASAP, Q3 2025…"/>
+          </div>
+
+          <div class="field span2 fade-in">
+            <label>Your Message <span class="req">*</span></label>
+            <textarea id="message" placeholder="Tell me about your project or just say hello…" required></textarea>
+          </div>
+
+          <div class="submit-row">
+            <p class="submit-note">Your info is kept private.<br/>No spam, ever. 🔒</p>
+            <button type="submit" class="send-btn" id="sendBtn">
+              <div class="spinner"></div>
+              <span class="btn-label">SEND MESSAGE</span>
+              <span class="arrow">→</span>
+            </button>
+          </div>
+
+          <div class="status-msg" id="statusMsg"></div>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <footer>
+    <span>© 2026 ADARSH. ALL RIGHTS RESERVED.</span>
+    <span>DESIGNED & BUILT BY ADARSH</span>
+  </footer>
+
+  <script>
+    // ── Theme ───────────────────────────────────────────────────
+    function toggleTheme() {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      document.getElementById('themeBtn').textContent = next === 'dark' ? '☀️' : '🌙';
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('themeBtn').textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+    });
+
+    // ── Sidebar ─────────────────────────────────────────────────
+    function openSidebar() {
+      document.getElementById('sidebar').classList.add('open');
+      document.getElementById('sidebarOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeSidebar() {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('sidebarOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSidebar(); });
+
+    // ── Subject chips ────────────────────────────────────────────
+    let selectedSubject = '';
+    function selectSubject(el) {
+      document.querySelectorAll('.s-chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      selectedSubject = el.textContent.trim();
+      document.getElementById('subject').value = selectedSubject;
+    }
+
+    // ── Contact Form → Django API ────────────────────────────────
+    const API_BASE = 'http://127.0.0.1:8001/api';
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const form    = document.getElementById('contactForm');
+      const sendBtn = document.getElementById('sendBtn');
+      const statusEl = document.getElementById('statusMsg');
+
+      function showStatus(type, msg) {
+        statusEl.textContent = msg;
+        statusEl.className = 'status-msg ' + type;
+      }
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        const name     = document.getElementById('name').value.trim();
+        const email    = document.getElementById('email').value.trim();
+        const subject  = document.getElementById('subject').value.trim() || selectedSubject || 'General Inquiry';
+        const timeline = document.getElementById('timeline').value.trim();
+        const message  = document.getElementById('message').value.trim();
+
+        // Validation
+        if (!name)    { showStatus('error', '⚠️ Please enter your name.'); return; }
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showStatus('error', '⚠️ Please enter a valid email.'); return;
+        }
+        if (!message) { showStatus('error', '⚠️ Please write a message.'); return; }
+
+        sendBtn.classList.add('loading');
+        statusEl.className = 'status-msg';
+
+        try {
+          const res = await fetch(`${API_BASE}/contact/send/`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name,
+              email,
+              subject: subject + (timeline ? ` | Timeline: ${timeline}` : ''),
+              message,
+            }),
+          });
+
+          const data = await res.json();
+          sendBtn.classList.remove('loading');
+
+          if (res.ok) {
+            showStatus('success', '✅ Message sent! I\'ll get back to you soon.');
+            form.reset();
+            document.querySelectorAll('.s-chip').forEach(c => c.classList.remove('active'));
+            selectedSubject = '';
+          } else {
+            const errors = Object.values(data).flat();
+            showStatus('error', '⚠️ ' + (errors[0] || 'Something went wrong.'));
+          }
+        } catch (err) {
+          sendBtn.classList.remove('loading');
+          showStatus('error', '⚠️ Could not connect to server. Please email me directly at aadrshranjan0@gmail.com');
+        }
+      });
+    });
+  </script>
+
+  <!-- Firebase Auth -->
+  <script type="module">
+    import { initializeApp }  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+    const app  = initializeApp({
+      apiKey: "AIzaSyDdTX8XvYNqYa7Sv2qT7ebZ6NhY3vsQPLU",
+      authDomain: "portfolio-92cb2.firebaseapp.com",
+      projectId: "portfolio-92cb2",
+      storageBucket: "portfolio-92cb2.firebasestorage.app",
+      messagingSenderId: "306574761962",
+      appId: "1:306574761962:web:692d735b0c2be0e39adc93",
+    });
+    const auth = getAuth(app);
+
+    onAuthStateChanged(auth, (user) => {
+      if (!user) {
+        window.location.href = 'index.html';
+      } else {
+        const name = user.displayName || 'Adarsh';
+        document.getElementById('sidebarName').textContent  = name;
+        document.getElementById('sidebarEmail').textContent = user.email || '';
+        document.getElementById('sidebarAvatar').textContent = name.charAt(0).toUpperCase();
+      }
+    });
+
+    window.logout = async () => { await signOut(auth); window.location.href = 'index.html'; };
+  </script>
+
+</body>
+</html>

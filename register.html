@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Join — Adarsh Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet"/>
+  <script>
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f4f1eb; --ink: #111010; --muted: #999; --rule: #ddd8cf;
+      --accent: #d4450f; --surface: #ffffff;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'Instrument Sans', sans-serif;
+      --font-mono: 'Courier Prime', monospace;
+    }
+    [data-theme="dark"] { --bg: #0f0f0d; --ink: #f0ede6; --muted: #666; --rule: #2a2a28; --surface: #1a1a18; }
+
+    html, body { min-height: 100vh; background: var(--bg); color: var(--ink); font-family: var(--font-body); transition: background 0.3s, color 0.3s; }
+
+    body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 100;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"); opacity: 0.5; }
+
+    /* NAVBAR */
+    .topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; padding: 20px 60px; border-bottom: 1px solid var(--rule); background: rgba(244,241,235,0.88); backdrop-filter: blur(12px); transition: background 0.3s; }
+    [data-theme="dark"] .topbar { background: rgba(15,15,13,0.88); }
+    .topbar-logo { font-family: var(--font-display); font-size: 22px; letter-spacing: 0.06em; color: var(--ink); text-decoration: none; }
+    .topbar-nav { display: flex; align-items: center; gap: 36px; list-style: none; }
+    .topbar-nav a { font-size: 12px; font-family: var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .topbar-nav a:hover { color: var(--ink); }
+    .topbar-nav a.active { font-weight: 700; color: var(--accent); }
+    #themeBtn { background: none; border: 1px solid var(--rule); width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 13px; color: var(--muted); display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+    #themeBtn:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .topbar-avail { display: flex; align-items: center; gap: 8px; font-size: 11px; font-family: var(--font-mono); color: #2d8c4e; letter-spacing: 0.08em; }
+    .dot { width: 7px; height: 7px; background: #2d8c4e; border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { opacity:1; transform:scale(1); } 50% { opacity:0.5; transform:scale(0.85); } }
+
+    /* HERO BAND */
+    .hero-band { margin-top: 61px; border-bottom: 1px solid var(--rule); padding: 80px 60px 70px; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; position: relative; overflow: hidden; }
+    .hero-band::before { content: 'JOIN'; position: absolute; right: -10px; bottom: -30px; font-family: var(--font-display); font-size: 220px; color: rgba(0,0,0,0.04); line-height: 1; pointer-events: none; user-select: none; }
+    [data-theme="dark"] .hero-band::before { color: rgba(255,255,255,0.03); }
+    .hero-heading { font-family: var(--font-display); font-size: clamp(60px, 7vw, 105px); letter-spacing: 0.01em; line-height: 0.92; position: relative; z-index: 1; }
+    .hero-heading span { color: var(--accent); display: block; }
+    .hero-meta { position: relative; z-index: 1; text-align: right; flex-shrink: 0; }
+    .hero-meta p { font-size: 14px; line-height: 1.7; color: var(--muted); max-width: 280px; margin-left: auto; }
+
+    /* MAIN LAYOUT */
+    .main { display: grid; grid-template-columns: 380px 1fr; min-height: calc(100vh - 130px); }
+
+    /* LEFT COL */
+    .left-col { border-right: 1px solid var(--rule); padding: 52px 44px; display: flex; flex-direction: column; gap: 48px; }
+    .info-block h3 { font-size: 9px; font-family: var(--font-mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
+
+    .benefit-item { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+    .benefit-item:last-child { border-bottom: none; }
+    .benefit-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+    .benefit-text { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .benefit-text strong { color: var(--ink); font-weight: 600; display: block; margin-bottom: 2px; }
+
+    .already-btn { width: 100%; padding: 13px 16px; border: 1px solid var(--rule); background: transparent; font-size: 11px; font-family: var(--font-mono); color: var(--muted); cursor: pointer; text-decoration: none; display: flex; align-items: center; justify-content: center; transition: all 0.18s; letter-spacing: 0.08em; }
+    .already-btn:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+    /* RIGHT COL */
+    .right-col { padding: 60px 70px; display: flex; flex-direction: column; align-items: flex-start; }
+    .form-eyebrow { font-size: 9px; font-family: var(--font-mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 36px; display: flex; align-items: center; gap: 12px; width: 100%; max-width: 480px; }
+    .form-eyebrow::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+
+    .join-card { max-width: 480px; width: 100%; }
+    .join-title { font-family: var(--font-display); font-size: 48px; letter-spacing: 0.03em; line-height: 1; margin-bottom: 10px; }
+    .join-title span { color: var(--accent); }
+    .join-sub { font-size: 13px; color: var(--muted); margin-bottom: 48px; font-family: var(--font-mono); letter-spacing: 0.06em; }
+
+    /* SOCIAL AUTH BUTTONS */
+    .auth-buttons { display: flex; flex-direction: column; gap: 14px; width: 100%; }
+
+    .auth-btn { width: 100%; display: flex; align-items: center; gap: 16px; padding: 18px 24px; border: 1px solid var(--rule); background: var(--surface); font-family: var(--font-body); font-size: 15px; font-weight: 500; color: var(--ink); cursor: pointer; transition: all 0.22s; position: relative; overflow: hidden; }
+    .auth-btn::before { content: ''; position: absolute; inset: 0; background: var(--ink); transform: translateX(-101%); transition: transform 0.3s ease; }
+    .auth-btn:hover { border-color: var(--ink); }
+    .auth-btn:hover::before { transform: translateX(0); }
+    .auth-btn:hover .auth-btn-text, .auth-btn:hover .auth-arrow { color: var(--bg); }
+    [data-theme="dark"] .auth-btn::before { background: #fff; }
+    [data-theme="dark"] .auth-btn:hover .auth-btn-text, [data-theme="dark"] .auth-btn:hover .auth-arrow { color: #111; }
+
+    .auth-btn-icon { width: 24px; height: 24px; flex-shrink: 0; position: relative; z-index: 1; }
+    .auth-btn-text { flex: 1; text-align: left; position: relative; z-index: 1; transition: color 0.22s; }
+    .auth-arrow { font-size: 18px; position: relative; z-index: 1; color: var(--muted); transition: color 0.22s, transform 0.2s; }
+    .auth-btn:hover .auth-arrow { transform: translateX(4px); }
+
+    .auth-divider { display: flex; align-items: center; gap: 14px; font-size: 9px; font-family: var(--font-mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin: 4px 0; }
+    .auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+
+    /* STATUS */
+    .status-msg { margin-top: 20px; padding: 14px 18px; font-size: 13px; font-family: var(--font-body); display: none; }
+    .status-msg.error { display: block; background: rgba(212,69,15,0.08); border-left: 3px solid var(--accent); color: var(--accent); }
+    .status-msg.success { display: block; background: rgba(45,140,78,0.08); border-left: 3px solid #2d8c4e; color: #1e6b38; }
+
+    /* Privacy note */
+    .privacy-note { margin-top: 32px; font-size: 11px; font-family: var(--font-mono); color: var(--muted); letter-spacing: 0.06em; line-height: 1.7; border-top: 1px solid var(--rule); padding-top: 20px; }
+
+    /* ANIMATIONS */
+    .fade-in { opacity: 0; transform: translateY(16px); animation: fadeUp 0.6s ease forwards; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    .fade-in:nth-child(1) { animation-delay: 0.05s; }
+    .fade-in:nth-child(2) { animation-delay: 0.15s; }
+    .fade-in:nth-child(3) { animation-delay: 0.25s; }
+
+    /* FOOTER */
+    footer { border-top: 1px solid var(--rule); padding: 20px 60px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-family: var(--font-mono); color: var(--muted); letter-spacing: 0.1em; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="topbar">
+    <a href="hom.html" class="topbar-logo">ADARSH</a>
+    <ul class="topbar-nav">
+      <li><a href="hom.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="register.html" class="active">Join</a></li>
+      <li><button onclick="toggleTheme()" id="themeBtn">🌙</button></li>
+    </ul>
+    <div class="topbar-avail"><span class="dot"></span>Available for work</div>
+  </header>
+
+  <!-- HERO BAND -->
+  <div class="hero-band">
+    <h1 class="hero-heading fade-in">Access<span>Dashboard.</span></h1>
+    <div class="hero-meta fade-in">
+      <p>Sign in with Google or GitHub to manage your portfolio, projects, and messages.</p>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- LEFT -->
+    <aside class="left-col">
+      <div class="info-block fade-in">
+        <h3>What You Get</h3>
+        <div class="benefit-item">
+          <span class="benefit-icon">📬</span>
+          <div class="benefit-text"><strong>Message Inbox</strong>View all contact form submissions</div>
+        </div>
+        <div class="benefit-item">
+          <span class="benefit-icon">🗂️</span>
+          <div class="benefit-text"><strong>Project Manager</strong>Add, edit & remove projects easily</div>
+        </div>
+        <div class="benefit-item">
+          <span class="benefit-icon">🔒</span>
+          <div class="benefit-text"><strong>Secure Access</strong>Protected by Google Firebase Auth</div>
+        </div>
+        <div class="benefit-item">
+          <span class="benefit-icon">⚡</span>
+          <div class="benefit-text"><strong>Instant Login</strong>No password needed — just one click</div>
+        </div>
+      </div>
+
+      <div class="info-block fade-in">
+        <h3>Already Signed In?</h3>
+        <a href="hom.html" class="already-btn">GO TO DASHBOARD →</a>
+      </div>
+    </aside>
+
+    <!-- RIGHT -->
+    <section class="right-col">
+      <div class="form-eyebrow">Secure Sign In</div>
+
+      <div class="join-card">
+        <h2 class="join-title fade-in">Sign <span>In.</span></h2>
+        <p class="join-sub fade-in">One click — no forms, no passwords.</p>
+
+        <div class="auth-buttons fade-in">
+
+          <!-- Google -->
+          <button class="auth-btn" id="googleBtn">
+            <svg class="auth-btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+              <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+              <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+              <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+            </svg>
+            <span class="auth-btn-text">Continue with Google</span>
+            <span class="auth-arrow">→</span>
+          </button>
+
+          <div class="auth-divider">or</div>
+
+          <!-- GitHub -->
+          <button class="auth-btn" id="githubBtn">
+            <svg class="auth-btn-icon" viewBox="0 0 24 24" fill="currentColor" style="position:relative;z-index:1;">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+            <span class="auth-btn-text">Continue with GitHub</span>
+            <span class="auth-arrow">→</span>
+          </button>
+
+        </div>
+
+        <div class="status-msg" id="statusMsg"></div>
+
+        <p class="privacy-note">
+          🔒 Your account is protected by Firebase Authentication.<br/>
+          No passwords stored. Sign in with your existing Google or GitHub account.<br/>
+          Only you can access your portfolio dashboard.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <span>© 2026 ADARSH. ALL RIGHTS RESERVED.</span>
+    <span>SECURED BY FIREBASE</span>
+  </footer>
+
+  <!-- Firebase -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, GithubAuthProvider,
+             signInWithPopup, onAuthStateChanged }
+            from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey:            "AIzaSyDdTX8XvYNqYa7Sv2qT7ebZ6NhY3vsQPLU",
+      authDomain:        "portfolio-92cb2.firebaseapp.com",
+      projectId:         "portfolio-92cb2",
+      storageBucket:     "portfolio-92cb2.firebasestorage.app",
+      messagingSenderId: "306574761962",
+      appId:             "1:306574761962:web:692d735b0c2be0e39adc93",
+    };
+
+    const app  = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    function showStatus(type, msg) {
+      const el = document.getElementById('statusMsg');
+      el.textContent = msg;
+      el.className = 'status-msg ' + type;
+    }
+
+    // If already signed in → go straight to dashboard
+    onAuthStateChanged(auth, (user) => {
+      if (user) window.location.href = 'hom.html';
+    });
+
+    // Google Sign In
+    document.getElementById('googleBtn').addEventListener('click', async () => {
+      try {
+        const result = await signInWithPopup(auth, new GoogleAuthProvider());
+        localStorage.setItem('lastLogin', new Date().toISOString());
+        showStatus('success', '✅ Signed in! Redirecting to dashboard…');
+        setTimeout(() => { window.location.href = 'hom.html'; }, 1000);
+      } catch (err) {
+        showStatus('error', '❌ Google sign-in failed: ' + err.message);
+      }
+    });
+
+    // GitHub Sign In
+    document.getElementById('githubBtn').addEventListener('click', async () => {
+      try {
+        const result = await signInWithPopup(auth, new GithubAuthProvider());
+        localStorage.setItem('lastLogin', new Date().toISOString());
+        showStatus('success', '✅ Signed in! Redirecting to dashboard…');
+        setTimeout(() => { window.location.href = 'hom.html'; }, 1000);
+      } catch (err) {
+        showStatus('error', '❌ GitHub sign-in failed: ' + err.message);
+      }
+    });
+  </script>
+
+  <script>
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      document.getElementById('themeBtn').textContent = next === 'dark' ? '☀️' : '🌙';
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('themeBtn').textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+    });
+  </script>
+</body>
+</html>

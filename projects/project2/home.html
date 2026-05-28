@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeastFitness – Transform Your Body</title>
+
+    <!-- You can link your existing CSS if you want -->
+    <!-- <link rel="stylesheet" href="fitness.css"> -->
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
+            color: white;
+        }
+        .back-btn {
+    position: fixed;
+    top: 90px;             /* below navbar */
+    left: 20px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.9);
+    color: #22C55E;
+    border: 1px solid rgba(34, 197, 94, 0.4);
+    font-size: 14px;
+    text-decoration: none;
+    font-weight: 500;
+    z-index: 1000;
+}
+
+.back-btn:hover {
+    background: #22C55E;
+    color: #020617;
+}
+
+
+        /* NAVBAR */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        nav ul li a:hover {
+            color: #00ffb3;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            height: 85vh;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: #00ffb3;
+        }
+
+        .hero p {
+            max-width: 600px;
+            font-size: 18px;
+            color: #d9d9d9;
+            margin-bottom: 30px;
+        }
+
+        .hero button {
+            padding: 14px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 30px;
+            background: #00ffb3;
+            color: #000;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .hero button:hover {
+            background: #00d99a;
+        }
+
+        /* FEATURES */
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            padding: 50px 20px;
+            flex-wrap: wrap;
+            background: rgba(0,0,0,0.15);
+        }
+
+        .feature-card {
+            max-width: 250px;
+            text-align: center;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 10px;
+            color: #00ffb3;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            font-size: 13px;
+            color: #bbb;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 34px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<a href="index.html" class="back-btn">← Back to Home</a>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">BEAST FITNESS</div>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Programs</a></li>
+            <li><a href="#">Trainers</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO / AD SECTION -->
+    <section class="hero">
+        <h1>Build Your <span>Best Body</span></h1>
+        <p>
+            Join BeastFitness and transform your strength, stamina, 
+            and confidence. Professional trainers, proven programs,
+            and real results.
+        </p>
+        <button onclick="alert('Thanks for your interest!')">
+            
+            <a href="index.html">"Join Now"</a>
+
+        </button>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features">
+        <div class="feature-card">
+            <h3>💪 Expert Training</h3>
+            <p>Certified trainers guide you at every step of your fitness journey.</p>
+        </div>
+        <div class="feature-card">
+            <h3>🔥 Fat Burn</h3>
+            <p>High-intensity programs designed for fast and safe results.</p>
+        </div>
+        <div class="feature-card">
+            <h3>🕒 Flexible Timings</h3>
+            <p>Train anytime with customized workout plans for your schedule.</p>
+        </div>
+    </section>
+
+    <footer>
+        Beast Fitness Co. Ltd. © 2025
+    </footer>
+
+</body>
+</html>
